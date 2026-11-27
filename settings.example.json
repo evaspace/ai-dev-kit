@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/pre-tool-bash-guard.sh" }] },
+      { "matcher": "Read", "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/pre-tool-read-guard.sh" }] },
+      { "matcher": "Read|Edit|Write", "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/pre-tool-token-guard.sh" }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Write|Edit", "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/post-write-token-diff.sh" }] },
+      { "matcher": "", "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/session-end-token-report.sh" }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [
+        { "type": "command", "command": "bash ~/.claude/hooks/user-prompt-inject-snapshot.sh" },
+        { "type": "command", "command": "bash ~/.claude/hooks/user-prompt-inject-context.sh" },
+        { "type": "command", "command": "bash ~/.claude/hooks/user-prompt-validate-claude-md.sh" },
+        { "type": "command", "command": "bash ~/.claude/hooks/user-prompt-ghost-scanner.sh" }
+      ] }
+    ],
+    "Stop": [
+      { "hooks": [
+        { "type": "command", "command": "bash ~/.claude/hooks/stop-path-guard.sh" },
+        { "type": "command", "command": "bash ~/.claude/hooks/stop-session-snapshot.sh" }
+      ] }
+    ],
+    "Notification": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/notification-token-display.sh" }] }
+    ]
+  }
+}

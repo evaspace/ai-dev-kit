@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI dev kit, Morgan Pierrefeu</title>
+<meta name="description" content="The rules, hooks and skills Morgan Pierrefeu gives Claude Code: an anti-slop web design rulebook, 12 hooks that stop wasted tokens, 5 skills and a CLAUDE.md template. Free and open source.">
+<link rel="canonical" href="https://ia.pierref.eu/">
+<meta property="og:title" content="Anti-slop rules, hooks and skills for AI coding agents">
+<meta property="og:description" content="20 tells of AI-made websites, banned by default. Plus 12 Claude Code hooks and 5 skills, free to copy.">
+<meta property="og:image" content="https://ia.pierref.eu/img/og.webp">
+<meta property="og:url" content="https://ia.pierref.eu/">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"ai-dev-kit","description":"Anti-slop web design rules, Claude Code hooks and skills","codeRepository":"https://github.com/evaspace/ai-dev-kit","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Morgan Pierrefeu","url":"https://morgan.pierref.eu"}}
+</script>
+<style>
+:root {
+  --bg: #e8e8e3; --surface: #dcdcd6; --surface-2: #cfcfc8;
+  --ink: #181715; --muted: #55544e;
+  --accent: #bfb21a; --accent-ink: #181715;
+  --field: #181715; --field-ink: #e8e8e3; --field-2: #26251f; --field-muted: #b4b3aa;
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --step-big: clamp(2.5rem, 1rem + 6vw, 7rem);
+  --m: clamp(16px, 3vw, 40px);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --font: "Clash Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--step-body)/1.45 var(--font); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 400; letter-spacing: -0.03em; line-height: 0.95; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 16px 26px; text-decoration: none; font-weight: 500; transition: transform .2s var(--ease), background .2s; }
+.btn:hover { transform: translateY(-2px); background: #d1c321; }
+.btn:active { transform: translateY(1px); }
+section { padding: clamp(96px, 14vw, 200px) var(--m) 0; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; padding: 0; background: var(--field); color: var(--field-ink); }
+.hero-left { display: flex; flex-direction: column; justify-content: space-between; padding: var(--m); }
+.hero-top { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--step-small); }
+.mark { font-weight: 500; font-size: var(--step-body); text-decoration: none; }
+.hero h1 { font-size: var(--step-big); }
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero h1 .line span { display: block; }
+.hero-sub { margin: 36px 0 32px; max-width: 30rem; color: var(--field-muted); font-size: var(--step-body); }
+.hero-sub strong { color: var(--field-ink); font-weight: 500; }
+.hero-right { background: var(--field-2); display: grid; place-items: center; padding: var(--m); position: relative; }
+.hero-right .gh { position: absolute; top: var(--m); right: var(--m); }
+
+/* the live fragment */
+.switch { width: min(460px, 100%); background: var(--bg); color: var(--ink); font-size: 14px; }
+.switch header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--surface); }
+.switch header b { font-weight: 500; font-size: 15px; }
+.switch ul { list-style: none; margin: 0; padding: 6px 0; }
+.switch li label { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 10px 16px; cursor: pointer; transition: background .15s; }
+.switch li label:hover { background: var(--surface); }
+.switch li small { display: block; color: var(--muted); font-size: 13px; }
+.switch input { appearance: none; width: 40px; height: 22px; background: var(--surface-2); position: relative; margin: 2px 0 0; cursor: pointer; transition: background .2s; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; background: var(--ink); transition: transform .2s var(--ease); }
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { transform: translateX(18px); }
+.switch footer { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; background: var(--ink); color: var(--field-ink); }
+.switch footer output { font-size: var(--step-lead); font-variant-numeric: tabular-nums; }
+.switch .all { background: none; border: 0; padding: 0; text-decoration: underline; font-size: 14px; }
+
+/* rulebook */
+.rules-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.rules-head h2 { font-size: var(--step-head); }
+.rules-head h2 span { display: block; color: var(--muted); }
+.rules { display: grid; grid-template-columns: 170px 1fr; gap: 40px; margin-top: 56px; }
+.tabs { display: flex; flex-direction: column; gap: 6px; }
+.tabs button { border: 0; background: var(--surface); text-align: left; padding: 12px 16px; min-height: 64px; transition: background .2s, color .2s; }
+.tabs button:hover { background: var(--surface-2); }
+.tabs button small { display: block; font-size: 13px; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--field-ink); }
+.tabs button[aria-selected="true"] small { color: var(--field-muted); }
+.bands { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.bands li { display: grid; grid-template-columns: 56px 1fr 1.1fr; gap: 20px; align-items: baseline; padding: 20px; background: var(--surface); }
+.bands li:nth-child(even) { background: var(--surface-2); }
+.bands .n { font-size: var(--step-body); font-variant-numeric: tabular-nums; color: var(--muted); }
+.bands h3 { font-size: var(--step-body); font-weight: 500; }
+.bands p { font-size: var(--step-body); }
+.bands p b { font-weight: 500; }
+.panel[hidden] { display: none; }
+
+/* hooks showcase */
+.hooks { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; }
+.hooks h2 { font-size: var(--step-head); margin-bottom: 40px; }
+.outputs { display: flex; flex-direction: column; }
+.outputs button { border: 0; background: none; text-align: left; padding: 0; font-size: var(--step-head); line-height: 1.15; color: var(--muted); transition: color .2s, transform .2s var(--ease); }
+.outputs button:hover { color: var(--ink); transform: translateX(6px); }
+.outputs button[aria-selected="true"] { color: var(--ink); }
+.hooks-note { margin-top: 32px; max-width: 40ch; }
+.stage { background: var(--surface); padding: 64px 0 0 48px; overflow: hidden; align-self: start; }
+.sheet { background: var(--field); color: var(--field-ink); width: 620px; max-width: none; min-height: 300px; padding: 20px 24px 40px; font-size: 14px; transition: opacity .2s; }
+.sheet .cap { color: var(--field-muted); margin-bottom: 12px; font-size: 13px; }
+.sheet pre { margin: 0; white-space: pre-wrap; font: 14px/1.55 ui-monospace, "DejaVu Sans Mono", monospace; }
+.sheet .rc { margin-top: 14px; color: var(--accent); font-size: 14px; }
+
+/* skills statement */
+.skills h2 { font-size: var(--step-head); max-width: 14ch; margin-bottom: 48px; }
+.statement { font-size: var(--step-lead); line-height: 1.3; font-weight: 500; max-width: 34ch; }
+.slot { display: inline-block; height: 1em; width: 1.9em; vertical-align: -0.12em; overflow: hidden; }
+.slot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.skills-foot { display: grid; grid-template-columns: 6fr 6fr; margin-top: 72px; }
+.skills-foot p { grid-column: 2; max-width: 46ch; }
+.skills-foot ul { grid-column: 2; margin: 20px 0 0; padding-left: 20px; }
+
+/* work */
+.work { display: grid; grid-template-columns: 38fr 62fr; gap: 40px; }
+.work-left { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+.work h2 { font-size: var(--step-head); }
+.work h2 span { display: block; color: var(--muted); }
+.index { list-style: none; margin: 0; padding: 0; }
+.index button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border: 0; background: none; padding: 10px 0; text-align: left; color: var(--muted); transition: color .2s; }
+.index button:hover, .index button[aria-selected="true"] { color: var(--ink); }
+.index b { flex: 1; font-weight: 400; font-size: var(--step-lead); }
+.index small { font-size: var(--step-small); }
+.work-pic { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; background: var(--surface); }
+.work-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.work-pic img.in { animation: wipe .9s var(--ease); }
+@keyframes wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.strip button { border: 0; padding: 0; background: var(--surface); aspect-ratio: 16 / 10; overflow: hidden; transition: opacity .2s; }
+.strip button:hover { opacity: .8; }
+.strip img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .4s var(--ease); }
+.strip button:hover img { transform: scale(1.05); }
+.work-cap { margin-top: 16px; max-width: 60ch; }
+
+/* faq */
+.faq { display: grid; grid-template-columns: 4fr 8fr; gap: 40px; }
+.faq h2 { font-size: var(--step-head); }
+.faq-list { display: flex; flex-direction: column; gap: 8px; }
+details { background: var(--surface); transition: background .2s; }
+details summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 72px; padding: 20px 24px; font-size: var(--step-body); font-weight: 500; cursor: pointer; }
+details summary::-webkit-details-marker { display: none; }
+details summary:hover { background: var(--surface-2); }
+.plus { position: relative; width: 16px; height: 16px; flex: none; }
+.plus::before, .plus::after { content: ""; position: absolute; left: 0; top: 6.5px; width: 16px; height: 3px; background: currentColor; transition: transform .25s var(--ease); }
+.plus::after { transform: rotate(90deg); }
+details[open] { background: var(--accent); color: var(--accent-ink); }
+details[open] summary:hover { background: transparent; }
+details[open] .plus::after { transform: rotate(0); }
+details .a { padding: 0 24px 24px; max-width: 58ch; }
+details code, .bands code, .work-cap code, .skills-foot code { font: 0.92em ui-monospace, "DejaVu Sans Mono", monospace; }
+
+/* footer */
+.foot { padding: clamp(96px, 14vw, 200px) 10px 10px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+.tile { background: var(--surface); padding: 24px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+.t-state { grid-column: span 4; }
+.t-state p { font-size: var(--step-lead); line-height: 1.25; }
+.t-state small { font-size: 13px; color: var(--muted); }
+.t-repos { grid-column: span 5; }
+.t-repos h2, .t-who h2 { font-size: var(--step-body); font-weight: 500; letter-spacing: 0; line-height: 1.3; margin-bottom: 12px; }
+.t-repos ul { list-style: none; margin: 0; padding: 0; line-height: 1.7; }
+.t-repos a:hover, .t-who a:hover { color: var(--muted); }
+.t-who { grid-column: span 3; }
+.t-word { grid-column: span 8; min-height: 320px; background: var(--field); color: var(--field-ink); justify-content: center; align-items: center; }
+.t-word p { font-size: clamp(48px, 9vw, 150px); letter-spacing: -0.04em; line-height: .9; }
+.t-cta { grid-column: span 4; min-height: 320px; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: background .2s; }
+.t-cta:hover { background: #d1c321; }
+.t-cta span { font-size: var(--step-lead); line-height: 1.15; }
+.t-cta svg { align-self: flex-end; transition: transform .25s var(--ease); }
+.t-cta:hover svg { transform: translate(6px, -6px); }
+.credits { grid-column: 1 / -1; font-size: 13px; color: var(--muted); padding: 8px 6px 0; }
+
+/* motion */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero h1 .line span { animation: rise .9s var(--ease) both; }
+  .js .hero h1 .line:nth-child(2) span { animation-delay: .11s; }
+  .js .hero-sub, .js .hero .btn, .js .switch { animation: fade .8s .45s var(--ease) both; }
+  .js .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js .rv.on { opacity: 1; transform: none; }
+  .js .rv:nth-child(2) { transition-delay: .08s; } .js .rv:nth-child(3) { transition-delay: .16s; }
+  .work-pic img.cur { animation: wipe .9s var(--ease), drift 18s 1s ease-in-out infinite alternate; }
+}
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.06) translateY(-2%); } }
+
+/* slop mode: the switch applies the banned tells to this very page, on purpose */
+html.s-grad body, html.s-grad .hero, html.s-grad .hero-right { background: linear-gradient(135deg, #6d28d9, #4f46e5 45%, #ec4899); } /* taste-skill-ignore: slop switch demo */
+html.s-grad h1, html.s-grad h2 { background: linear-gradient(90deg, #a78bfa, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; } /* taste-skill-ignore: slop switch demo */
+html.s-pill .btn, html.s-pill .tabs button, html.s-pill .outputs button { border-radius: 999px; }
+html.s-pill .outputs button, html.s-pill .tabs button { background: #ede9fe; color: #5b21b6; padding: 6px 16px; margin: 4px 0; font-size: 16px; }
+html.s-eye section > h2::before, html.s-eye .rules-head h2::before, html.s-eye .work h2::before { content: "✨ FEATURES"; display: block; font: 500 12px/1 var(--font); letter-spacing: .2em; color: #7c3aed; margin-bottom: 14px; -webkit-text-fill-color: #7c3aed; } /* taste-skill-ignore: slop switch demo */
+html.s-soft .switch { overflow: hidden; }
+html.s-soft .switch, html.s-soft .stage, html.s-soft .sheet, html.s-soft details, html.s-soft .bands li, html.s-soft .tile, html.s-soft .work-pic { border-radius: 24px; }
+html.s-glow .switch, html.s-glow .sheet, html.s-glow .tile, html.s-glow .btn { box-shadow: 0 0 40px rgba(139, 92, 246, .55); } /* taste-skill-ignore: slop switch demo */
+html.s-glow .switch { backdrop-filter: blur(12px); background: rgba(255, 255, 255, .55); } /* taste-skill-ignore: slop switch demo */
+html.s-copy [data-plain] { font-size: 0; }
+html.s-copy [data-plain]::after { content: attr(data-slop); font-size: var(--step-body); }
+html.s-copy .hero h1 .line span { font-size: 0; }
+html.s-copy .hero h1 .line:first-child span::after { content: "Supercharge your"; font-size: var(--step-big); } /* taste-skill-ignore: slop switch demo */
+html.s-copy .hero h1 .line:nth-child(2) span::after { content: "AI workflow."; font-size: var(--step-big); }
+
+/* tablet and phone */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { min-height: 0; padding-top: 64px; padding-bottom: 64px; }
+  .hero-left { min-height: 0; justify-content: flex-start; gap: 96px; }
+  .strip { grid-template-columns: repeat(2, 1fr); }
+  .hero-top .gh2 { display: none; }
+  .rules { grid-template-columns: 1fr; gap: 20px; }
+  .tabs { flex-direction: row; flex-wrap: wrap; }
+  .tabs button { flex: 1 0 30%; min-height: 56px; }
+  .bands li { grid-template-columns: 40px 1fr; gap: 6px 14px; }
+  .bands li p { grid-column: 2; }
+  .hooks, .work, .faq { grid-template-columns: 1fr; }
+  .outputs { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
+  .outputs button { font-size: var(--step-lead); }
+  .stage { min-height: 0; padding: 16px 0 0 16px; }
+  .stage { padding: 16px; }
+  .sheet { width: 100%; }
+  .skills-foot { grid-template-columns: 1fr; }
+  .skills-foot p, .skills-foot ul { grid-column: 1; }
+  .foot { grid-template-columns: 1fr 1fr; gap: 6px; padding-left: 6px; padding-right: 6px; }
+  .t-word { grid-column: 1 / -1; min-height: 160px; order: -2; }
+  .t-cta { grid-column: 1 / -1; min-height: 160px; order: -1; }
+  .t-repos, .t-who { grid-column: span 1; }
+  .t-state { grid-column: 1 / -1; }
+  .tile { padding: 20px; min-height: 0; gap: 24px; }
+}
+@media (max-width: 520px) {
+  .t-repos, .t-who { grid-column: 1 / -1; }
+  details summary { min-height: 64px; padding: 18px 20px; }
+  details .a { padding: 0 20px 20px; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero" aria-labelledby="title">
+  <div class="hero-left">
+    <div class="hero-top">
+      <a class="mark" href="https://morgan.pierref.eu">Morgan Pierrefeu</a>
+      <a class="gh2" href="https://github.com/evaspace">github.com/evaspace</a>
+    </div>
+    <div>
+      <h1 id="title"><span class="line"><span>Rules I give</span></span><span class="line"><span>my AI agent</span></span></h1>
+      <!-- taste-skill-ignore: slop switch demo --> <p class="hero-sub" data-plain data-slop="Unlock a seamless, all-in-one experience that elevates your productivity."><strong>An anti-slop design rulebook, 12 Claude Code hooks and 5 skills.</strong> What I give Claude Code so it builds pages that do not look AI-made and stops wasting tokens. Free to copy.</p>
+      <a class="btn" href="https://github.com/evaspace/ai-dev-kit">Get the kit on GitHub</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <a class="gh" href="#rules">Read the 20 rules</a>
+    <form class="switch" data-ui aria-label="Slop switch: apply AI-slop tells to this page">
+      <header><b>Slop this page</b><button type="button" class="all">Turn all on</button></header>
+      <ul>
+        <li><label><span>Gradient background<small>Rule 19: violet to pink, the "AI" palette</small></span><input type="checkbox" name="s-grad" aria-label="Gradient background"></label></li>
+        <li><label><span>Pills everywhere<small>Rule 1: rounded-full badges and buttons</small></span><input type="checkbox" name="s-pill" aria-label="Pills everywhere"></label></li>
+        <li><label><span>Eyebrows<small>Rules 13 and 18: tiny tracked caps above headings</small></span><input type="checkbox" name="s-eye" aria-label="Eyebrows"></label></li>
+        <li><label><span>Soft 24px corners<small>Rule 16: squircles on every box</small></span><input type="checkbox" name="s-soft" aria-label="Soft corners"></label></li>
+        <li><label><span>Glow and glass<small>Shadows at rest, backdrop blur</small></span><input type="checkbox" name="s-glow" aria-label="Glow and glass"></label></li>
+        <li><label><span>Stock copy<small>"Supercharge", "seamless", "unlock"</small></span><input type="checkbox" name="s-copy" aria-label="Stock copy"></label></li> <!-- taste-skill-ignore: slop switch demo -->
+      </ul>
+      <footer><span>Tells on this page</span><output name="count">0 of 6</output></footer>
+    </form>
+  </div>
+</section>
+
+<section id="rules" aria-labelledby="rules-title">
+  <div class="rules-head rv">
+    <h2 id="rules-title"><span>The anti-slop rulebook</span>20 tells, banned by default</h2>
+    <a class="btn" href="https://github.com/evaspace/ai-dev-kit/blob/HEAD/skills/anti-slop/SKILL.md">Copy it as a skill</a>
+  </div>
+  <div class="rules rv">
+    <div class="tabs" role="tablist" aria-label="Rule groups">
+      <button role="tab" id="t-type" aria-controls="p-type" aria-selected="true">Type<small>5 rules</small></button>
+      <button role="tab" id="t-shape" aria-controls="p-shape" aria-selected="false" tabindex="-1">Shape<small>5 rules</small></button>
+      <button role="tab" id="t-orn" aria-controls="p-orn" aria-selected="false" tabindex="-1">Ornament<small>6 rules</small></button>
+      <button role="tab" id="t-colour" aria-controls="p-colour" aria-selected="false" tabindex="-1">Colour<small>2 rules</small></button>
+      <button role="tab" id="t-copy" aria-controls="p-copy" aria-selected="false" tabindex="-1">Copy<small>2 rules</small></button>
+    </div>
+    <div>
+      <ul class="bands panel" id="p-type" role="tabpanel" aria-labelledby="t-type">
+        <li><span class="n">2</span><h3>Excessive italics</h3><p>One italic per page at most, <b>only</b> for the title of a work, a quote or a foreign word.</p></li>
+        <li><span class="n">3</span><h3>Instrument Serif as an accent</h3><p>Any trendy editorial serif used for one fancy word. <b>Only</b> if the brand itself uses it.</p></li>
+        <li><span class="n">4</span><h3>Negative tracking everywhere</h3><p><b>Only</b> on display headings of 48px and up, never on body or small text.</p></li>
+        <li><span class="n">17</span><h3>Monospace for flavour</h3><p><b>Only</b> in real code blocks and real terminal output.</p></li>
+        <li><span class="n">18</span><h3>Tiny tracked caps</h3><p>Sentence case for subtitles and labels; caps <b>only</b> for a short real acronym.</p></li>
+      </ul>
+      <ul class="bands panel" id="p-shape" role="tabpanel" aria-labelledby="t-shape" hidden>
+        <li><span class="n">1</span><h3>Tags and pills</h3><p><b>Only</b> for a real filter, a selected state, or a status that carries data.</p></li>
+        <li><span class="n">6</span><h3>Dividers between everything</h3><p><b>Only</b> in real tables and lists; elsewhere, space or a step in tone.</p></li>
+        <li><span class="n">8</span><h3>1px outlined cards</h3><p><b>Only</b> for form fields and real tables. Surfaces are told apart by tone.</p></li>
+        <li><span class="n">12</span><h3>01 / 02 / 03 numbering</h3><p><b>Only</b> a real ordered list, where the order matters.</p></li>
+        <li><span class="n">16</span><h3>Soft 12 to 24px corners</h3><p>Pick one radius, square or fully round, and keep it on the whole page.</p></li>
+      </ul>
+      <ul class="bands panel" id="p-orn" role="tabpanel" aria-labelledby="t-orn" hidden>
+        <li><span class="n">5</span><h3>Fake UI</h3><p>Mock windows, traffic-light dots, grey-bar dashboards. <b>Only</b> a real screenshot or a working fragment.</p></li>
+        <li><span class="n">9</span><h3>Over-detailed diagrams</h3><p><b>Only</b> when the diagram says what the text cannot. Keep it simple.</p></li>
+        <li><span class="n">11</span><h3>Code breadcrumbs</h3><p><code>~/</code>, <code>$ </code>, <code>// label</code> as decoration. <b>Only</b> in real code.</p></li>
+        <li><span class="n">13</span><h3>Eyebrows</h3><p>The small label above a heading. Never: put it in the heading or drop it.</p></li>
+        <li><span class="n">14</span><h3>Grain and noise</h3><p>Dithering and noise textures. <b>Only</b> when it is the brand's identity.</p></li>
+        <li><span class="n">15</span><h3>ASCII art</h3><p>Box-drawing pictures. <b>Only</b> in real terminal output.</p></li>
+      </ul>
+      <ul class="bands panel" id="p-colour" role="tabpanel" aria-labelledby="t-colour" hidden>
+        <li><span class="n">7</span><h3>Shades and opacity soup</h3><p>No 50 to 900 scales. One muted colour for 90% of the surface, one strong colour for the action, ink and ground.</p></li>
+        <li><span class="n">19</span><h3>Gradients, blobs, glows</h3><p>Flat colour or a real photo. <b>Only</b> a neutral scrim under text on a photo.</p></li>
+      </ul>
+      <ul class="bands panel" id="p-copy" role="tabpanel" aria-labelledby="t-copy" hidden>
+        <li><span class="n">10</span><h3>Verbose, redundant text</h3><p>One idea per sentence. The paragraph never repeats its heading.</p></li>
+        <li><span class="n">20</span><h3>A period after a title</h3><p>No final period on headings, buttons or labels.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="hooks-title">
+  <div class="hooks">
+    <div class="rv">
+      <h2 id="hooks-title">Hooks that stop waste</h2>
+      <div class="outputs" role="tablist" aria-label="Hook outputs">
+        <button role="tab" aria-selected="true" data-sheet="0">Bash guard</button>
+        <button role="tab" aria-selected="false" data-sheet="1">Read guard</button>
+        <button role="tab" aria-selected="false" data-sheet="2">Path guard</button>
+        <button role="tab" aria-selected="false" data-sheet="3">Write log</button>
+      </div>
+      <p class="hooks-note">Shell scripts that Claude Code runs around each tool call. They block reads that would fill the context and check the agent's claims before it says it is done. Twelve in total, each tested.</p>
+    </div>
+    <div class="stage rv" aria-live="polite">
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" aria-labelledby="skills-title">
+  <h2 id="skills-title" class="rv">Five skills, one per habit</h2>
+  <p class="statement rv">anti-slop checks every page <span class="slot"><img src="img/cwl.webp" alt="A window-cleaning site with a live price calculator" width="1440" height="900"></span> against the 20 rules. design-taste-frontend deals an art direction <span class="slot"><img src="img/fusee.webp" alt="A model rocket site with a flight simulator" width="1440" height="900"></span> drawn from 247 studied sites.</p>
+  <div class="skills-foot rv">
+    <p>python-debug fixes crashes with local tools; handoff saves the task before a <code>/clear</code>. Each skill is one <code>SKILL.md</code> folder. Copy it into <code>~/.claude/skills/</code> and Claude Code loads it when the task matches.</p>
+    <ul>
+      <li><code>mobile-app-ui-design</code> for phone screens and flows</li>
+      <li><code>CLAUDE.template.md</code>: budget, way of working, git rules</li>
+    </ul>
+  </div>
+</section>
+
+<section class="work" aria-labelledby="work-title">
+  <div class="work-left rv">
+    <h2 id="work-title"><span>Built under</span>these rules</h2>
+    <ul class="index" role="tablist" aria-label="Sites">
+      <li><button role="tab" aria-selected="true" data-pic="0"><b>CWL</b><small>Prices, booking</small></button></li>
+      <li><button role="tab" aria-selected="false" data-pic="1"><b>Fusée</b><small>Simulator</small></button></li>
+      <li><button role="tab" aria-selected="false" data-pic="2"><b>Auriga2Google</b><small>Calendar sync</small></button></li>
+      <li><button role="tab" aria-selected="false" data-pic="3"><b>Epita Doomscrolling</b><small>Revision</small></button></li>
+      <li><button role="tab" aria-selected="false" data-pic="4"><b>Portfolio</b><small>CV, projects</small></button></li>
+    </ul>
+  </div>
+  <div>
+    <div class="work-pic">
+      <img class="cur" src="img/cwl.webp" alt="cwl.pierref.eu: window cleaning in Morancé, price computed live" width="1440" height="900" fetchpriority="low">
+    </div>
+    <div class="strip" aria-hidden="true"><button tabindex="-1" data-go="0"><img src="img/cwl.webp" alt="" width="1440" height="900"></button><button tabindex="-1" data-go="1"><img src="img/fusee.webp" alt="" width="1440" height="900"></button><button tabindex="-1" data-go="2"><img src="img/auriga2google.webp" alt="" width="1440" height="900"></button><button tabindex="-1" data-go="3"><img src="img/epitadoomscrolling.webp" alt="" width="1440" height="900"></button><button tabindex="-1" data-go="4"><img src="img/morgan.webp" alt="" width="1440" height="900"></button></div>
+    <p class="work-cap" id="work-cap"><a href="https://cwl.pierref.eu">cwl.pierref.eu</a>: a window cleaner's site. The price is computed as you count your windows.</p>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title" class="rv">Questions</h2>
+  <div class="faq-list rv">
+    <details name="faq" open><summary>How do I install the kit?<span class="plus" aria-hidden="true"></span></summary><div class="a">Clone <code>evaspace/ai-dev-kit</code>, copy <code>skills/*</code> into <code>~/.claude/skills/</code> and <code>hooks/*</code> into <code>~/.claude/hooks/</code>, then merge <code>settings.example.json</code> into <code>~/.claude/settings.json</code>.</div></details>
+    <details name="faq"><summary>Does it need an API key or a paid plan?<span class="plus" aria-hidden="true"></span></summary><div class="a">No. Everything runs on a Claude Pro subscription with local tools. The hooks are plain Bash and Python 3.</div></details>
+    <details name="faq"><summary>Does the anti-slop list work with other agents?<span class="plus" aria-hidden="true"></span></summary><div class="a">Yes. It is plain Markdown. Paste it into Cursor rules, <code>AGENTS.md</code>, <code>GEMINI.md</code> or any system prompt.</div></details>
+    <details name="faq"><summary>Why ban things that look fine?<span class="plus" aria-hidden="true"></span></summary><div class="a">Each one alone is fine. Together they are the average of every generated page, and readers now spot it in a second. Each rule keeps an exception for when the device carries real information.</div></details>
+    <details name="faq"><summary>Will the hooks block my normal work?<span class="plus" aria-hidden="true"></span></summary><div class="a">They block only a few patterns: <code>find /</code>, lock files, minified files, binaries. Set <code>CTO_READ_GUARD_DISABLE=1</code> to let a read through.</div></details>
+    <details name="faq"><summary>Can I suggest a rule?<span class="plus" aria-hidden="true"></span></summary><div class="a">Open an issue on GitHub with a screenshot of the tell on a real page.</div></details>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="tile t-state"><p>A student's working setup, shared as it is used every day.</p><small>MIT licence. Screenshots are of the author's own sites.</small></div>
+  <div class="tile t-repos">
+    <h2>Other open repos</h2>
+    <ul>
+      <li><a href="https://github.com/evaspace/conclave">conclave</a>: a weighted council of Claude experts</li>
+      <li><a href="https://github.com/evaspace/AgentVisitor">AgentVisitor</a>: get your sites indexed by AI crawlers</li>
+      <li><a href="https://github.com/evaspace/copy-for-llm">copy-for-llm</a>: a "copy for AI" button</li>
+      <li><a href="https://github.com/evaspace/humanizator">humanizator</a>: rewrite text with human variation</li>
+    </ul>
+  </div>
+  <div class="tile t-who"><h2>Author</h2><p><a href="https://morgan.pierref.eu">Morgan Pierrefeu</a>, EPITA student, Lyon area.</p><p><a href="https://github.com/evaspace">github.com/evaspace</a></p></div>
+  <div class="tile t-word"><p>ia.pierref.eu</p></div>
+  <a class="tile t-cta" href="https://github.com/evaspace/ai-dev-kit"><span>Star the kit on GitHub</span><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M12 44 44 12M18 12h26v26" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+// slop switch: toggles banned tells on this page
+(() => {
+  const f = document.querySelector('.switch'), out = f.querySelector('output'), boxes = [...f.querySelectorAll('input')];
+  const sync = () => { let n = 0; boxes.forEach(b => { document.documentElement.classList.toggle(b.name, b.checked); n += b.checked; }); out.value = n + ' of ' + boxes.length; f.querySelector('.all').textContent = n === boxes.length ? 'Turn all off' : 'Turn all on'; };
+  boxes.forEach(b => b.addEventListener('change', sync));
+  f.querySelector('.all').addEventListener('click', () => { const on = boxes.some(b => !b.checked); boxes.forEach(b => b.checked = on); sync(); });
+  if (location.hash === '#slop') boxes.forEach(b => b.checked = true);
+  sync();
+})();
+// generic tabs with arrow keys
+function tabs(list, onSelect) {
+  const t = [...list.querySelectorAll('[role=tab]')];
+  const go = i => { t.forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; }); onSelect(i, t[i]); };
+  t.forEach((b, i) => { b.addEventListener('click', () => go(i)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const k = (i + d + t.length) % t.length; t[k].focus(); go(k); } }); });
+  return go;
+}
+tabs(document.querySelector('.tabs'), (i, b) => document.querySelectorAll('.bands').forEach(p => p.hidden = p.id !== b.getAttribute('aria-controls')));
+// hook sheets: real output of the hooks in this repo
+const sheets = [
+  ['Claude tries: find / -name config.json', "🚫 Bash scope guard: 'find /' searches the full filesystem.\n   This produces thousands of results and fills your context.\n   Use: find . -maxdepth 3 ...  instead.", 'exit 2: the command never runs'], // taste-skill-ignore: real hook output
+  ['Claude tries to read package-lock.json', "🚫 Read blocked: 'package-lock.json' is a lock file (~10,000–50,000 tokens).\n   Lock files are auto-generated and wasteful to read directly.\n   Use: cat package.json | python3 -m json.tool  for dependency info\n   Override: CTO_READ_GUARD_DISABLE=1", 'exit 2: the read is refused'], // taste-skill-ignore: real hook output
+  ['Example: Claude ends a turn naming a file that does not exist', "Path check failed — the following file paths were mentioned but do not exist:\n  ✗ src/utils/formatDate.ts\nPlease verify these paths and correct your response.", 'exit 2: Claude must correct itself'], // taste-skill-ignore: real hook output
+  ['After each Write or Edit, .claude/sessions/write-log.md', "| Date       | Time  | Tool  | File                   | Tokens |\n| 2026-11-27 | 10:52 | Write | `ia/SUIVI.md`          | ~551   |", 'exit 0: logged, never blocks']
+];
+const sheet = document.getElementById('sheet');
+const show = i => { const [cap, body, rc] = sheets[i]; sheet.style.opacity = 0; setTimeout(() => { sheet.innerHTML = ''; const c = document.createElement('p'); c.className = 'cap'; c.textContent = cap; const p = document.createElement('pre'); p.textContent = body; const r = document.createElement('p'); r.className = 'rc'; r.textContent = rc; sheet.append(c, p, r); sheet.style.opacity = 1; }, 180); };
+tabs(document.querySelector('.outputs'), i => show(i)); show(0);
+// built-with index
+const pics = [
+  ['cwl', 'cwl.pierref.eu: window cleaning in Morancé, price computed live', "a window cleaner's site. The price is computed as you count your windows."],
+  ['fusee', 'fusee.pierref.eu: two hand-built model rockets and a flight simulator', 'two hand-built rockets and a public flight simulator.'],
+  ['auriga2google', 'auriga2google.pierref.eu: EPITA timetable synced to Google Calendar', 'the EPITA timetable synced to Google Calendar, used by about 400 students a day.'],
+  ['epitadoomscrolling', 'epitadoomscrolling.pierref.eu: revision levels for EPITA students', 'revision by levels for EPITA students, with a ranking.'],
+  ['morgan', 'morgan.pierref.eu: portfolio and CV of Morgan Pierrefeu', 'portfolio and CV.']
+];
+const frame = document.querySelector('.work-pic'), cap = document.getElementById('work-cap');
+tabs(document.querySelector('.index'), i => {
+  const [id, alt, txt] = pics[i], img = new Image(1440, 900);
+  img.src = 'img/' + id + '.webp'; img.alt = alt; img.className = 'cur in';
+  img.onload = () => { frame.querySelectorAll('img').forEach(o => o.classList.remove('cur')); frame.append(img); setTimeout(() => frame.querySelectorAll('img:not(:last-child)').forEach(o => o.remove()), 950); };
+  cap.innerHTML = ''; const a = document.createElement('a'); a.href = 'https://' + id + '.pierref.eu'; a.textContent = id + '.pierref.eu'; cap.append(a, ': ' + txt);
+});
+document.querySelectorAll('.strip button').forEach(b => b.addEventListener('click', () => document.querySelector('.index [data-pic="' + b.dataset.go + '"]').click()));
+// section entrances; content stays visible without JS
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
