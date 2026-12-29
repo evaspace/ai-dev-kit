@@ -24,6 +24,22 @@ Site: **[ia.pierref.eu](https://ia.pierref.eu)**. Turn on the slop switch to see
 
 ## Install
 
+Everything, hooks included, as a Claude Code plugin. Type in Claude Code:
+
+```
+/plugin marketplace add evaspace/ai-dev-kit
+/plugin install ai-dev-kit@evaspace
+```
+
+Only the skills, for Codex, Cursor, Gemini CLI and other agents too (needs Node):
+
+```bash
+npx skills add evaspace/ai-dev-kit
+npx skills add evaspace/ai-dev-kit --skill anti-slop
+```
+
+By hand:
+
 ```bash
 git clone https://github.com/evaspace/ai-dev-kit
 cd ai-dev-kit

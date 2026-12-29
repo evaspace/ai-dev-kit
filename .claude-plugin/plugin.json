@@ -1,0 +1,12 @@
+{
+  "name": "ai-dev-kit",
+  "version": "0.2.0",
+  "description": "Anti-slop web design rules, 12 hooks that stop wasted tokens and 5 skills. Free, no API key.",
+  "author": {
+    "name": "Morgan Pierrefeu",
+    "url": "https://morgan.pierref.eu"
+  },
+  "homepage": "https://ia.pierref.eu",
+  "repository": "https://github.com/evaspace/ai-dev-kit",
+  "license": "MIT"
+}
